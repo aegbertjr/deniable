@@ -4,7 +4,7 @@ A satirical AI claims-resolution portal: "Claims resolution at the speed of *no*
 
 It's the claims department of the same fictional company behind [ReplaceableScore™](https://github.com/aegbertjr/replaceablescore).
 
-PolicyPal AI is not a real insurance company. No claims are filed, denied, or paid. This is satire.
+PolicyPal AI is not a real insurance company. No claims are filed, denied, or paid. This is satire. Don't be an idiot.
 
 ## How it works
 
