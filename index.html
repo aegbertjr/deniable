@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Deniable™ by PolicyPal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- SCREEN 1: Landing -->
+  <div id="screen-landing" class="screen active">
+    <nav class="nav">
+      <div class="nav-logo">Deniable<sup>™</sup> <span class="nav-by">by PolicyPal<span class="ai">AI</span></span></div>
+      <div class="nav-links"><a href="#carriers" onclick="scrollToId(event,'carriers')">For carriers</a><a href="#how" onclick="scrollToId(event,'how')">How it works</a></div>
+    </nav>
+
+    <header class="hero">
+      <div class="hero-copy">
+        <p class="hero-badge">Now with Agentic Exclusion Discovery™</p>
+        <h1 class="hero-title">Claims resolution at the speed of <em>no.</em></h1>
+        <p class="hero-sub">We automated the most important part of insurance: not paying. Deniable™ reads all 847 pages of your policy in 0.3 seconds and finds the sentence that says you're on your own.</p>
+        <div class="hero-actions">
+          <button class="btn-primary btn-xl" onclick="startClaim()">File a claim</button>
+          <span class="hero-note">Takes 2 minutes. Denial takes 0.3 seconds.</span>
+        </div>
+        <div class="hero-stats">
+          <div><b>0.3s</b><span>Average time to denial</span></div>
+          <div><b>100%</b><span>Claims resolved*</span></div>
+          <div><b>$0</b><span>Paid since inception</span></div>
+        </div>
+      </div>
+
+      <div class="hero-picture" aria-hidden="true">
+        <div class="paper paper-back"></div>
+        <div class="paper paper-front">
+          <div class="mini-head"><span>PolicyPal<span class="ai">AI</span></span><span>Claims Dept.</span></div>
+          <div class="mini-line w70"></div>
+          <div class="mini-line w40"></div>
+          <div class="mini-gap"></div>
+          <div class="mini-line"></div><div class="mini-line"></div><div class="mini-line w85"></div>
+          <div class="mini-cite">§4.2(c) Water that was wet</div>
+          <div class="mini-cite">§7.1 Driving</div>
+          <div class="mini-cite">§9.4 Anyone who has seen a dog</div>
+          <div class="mini-cite">§Z.9 Customer feelings</div>
+          <div class="mini-line w60"></div>
+          <div class="stamp stamp-hero">Denied</div>
+        </div>
+      </div>
+    </header>
+
+    <section class="band band-how" id="how">
+      <h2 class="section-title">Three steps from loss to closure.</h2>
+      <div class="how-grid">
+        <div class="how"><span class="how-n">1</span><h3>You tell us what happened</h3><p>In your own words. Every one of which can and will be used against you.</p></div>
+        <div class="how"><span class="how-n">2</span><h3>Our AI reads the fine print</h3><p>All of it — exclusions, endorsements, and a 1987 amendment nobody has seen since 1987.</p></div>
+        <div class="how"><span class="how-n">3</span><h3>We find the part that says no</h3><p>There is always a part that says no. Our models are 100% accurate at locating it.</p></div>
+      </div>
+    </section>
+
+    <section class="band band-carriers" id="carriers">
+      <div class="carriers-copy">
+        <p class="eyebrow">Deniable™ Enterprise</p>
+        <h2 class="section-title">Your loss ratio, finally at zero.</h2>
+        <p>Plug Deniable™ into your claims core with a single endpoint. No adjusters, no reserves, no awkward conversations at the kitchen table. Combined ratio: 4%.*</p>
+        <ul class="carrier-list">
+          <li>Event-sourced denial history, immutable for compliance</li>
+          <li>Pre-built exclusions for every ISO form and some we made up</li>
+          <li>Appeals routed back to the same model in a larger font</li>
+        </ul>
+      </div>
+      <pre class="code"><span class="c-mut"># File a claim</span>
+<span class="c-key">POST</span> /v1/claims
+{ "loss_type": "water", "amount": 18400 }
+
+<span class="c-mut"># Response (p99 latency: 3ms)</span>
+<span class="c-ok">200 OK</span>
+{
+  "status": <span class="c-str">"DENIED"</span>,
+  "exclusions_found": 14,
+  "amount_payable": 0.00,
+  "appeal_url": <span class="c-str">null</span>
+}</pre>
+    </section>
+
+    <div class="landing-logos">
+      <span>As seen in</span>
+      <span class="logo-fake">Actuarial Weekly</span>
+      <span class="logo-fake">LossRatio Today</span>
+      <span class="logo-fake">The Combined Ratio Review</span>
+      <span class="logo-fake">Underwriter's Digest</span>
+    </div>
+    <p class="fine">*"Resolved" means closed. Deniable™ and PolicyPal AI are not real. No claims are filed, denied, or paid. This is satire.</p>
+  </div>
+
+  <!-- SCREEN 2: Claim wizard -->
+  <div id="screen-claim" class="screen">
+    <nav class="nav nav-light">
+      <div class="nav-logo">Deniable<sup>™</sup></div>
+      <div class="nav-tag">First Notice of Loss · Step <span id="step-n">1</span> of <span id="step-total">6</span></div>
+    </nav>
+    <div class="wizard">
+      <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+      <div class="card" id="step-card"></div>
+    </div>
+  </div>
+
+  <!-- SCREEN 3: Adjudication theater -->
+  <div id="screen-adjudicate" class="screen screen-dark">
+    <div class="adj-wrap">
+      <div class="adj-head">
+        <div class="spinner"></div>
+        <div>
+          <h2 class="adj-title" id="adj-title">Adjudicating your claim</h2>
+          <p class="adj-sub" id="adj-sub">Agentic Exclusion Discovery™ engaged</p>
+        </div>
+      </div>
+      <div class="adj-counter"><span id="adj-count">0</span><small>exclusions identified</small></div>
+      <ul class="adj-steps" id="adj-steps"></ul>
+      <div class="bar-track"><div class="bar-fill" id="adj-bar"></div></div>
+    </div>
+  </div>
+
+  <!-- SCREEN 4: Denial letter -->
+  <div id="screen-letter" class="screen screen-desk">
+    <nav class="nav nav-light">
+      <div class="nav-logo">Deniable<sup>™</sup></div>
+      <div class="nav-tag" id="letter-tag">Determination issued</div>
+    </nav>
+    <div class="letter-wrap">
+      <article class="letter" id="letter"></article>
+      <div class="letter-actions" id="letter-actions"></div>
+    </div>
+  </div>
+
+  <!-- SCREEN 5: Appeal form -->
+  <div id="screen-appeal" class="screen">
+    <nav class="nav nav-light">
+      <div class="nav-logo">Deniable<sup>™</sup></div>
+      <div class="nav-tag">Appeals Center</div>
+    </nav>
+    <div class="wizard">
+      <div class="card">
+        <p class="card-cat" id="appeal-cat">FORMAL APPEAL · ROUND 1</p>
+        <h2 class="card-q">Why should we reconsider?</h2>
+        <p class="card-help">Please be thorough. Your appeal will be read carefully by a highly trained model.</p>
+        <textarea id="appeal-text" rows="6" placeholder="I have paid my premium on time for eleven years and…"></textarea>
+        <label class="check"><input type="checkbox" id="appeal-ack" /> <span>I understand my appeal will be reviewed by the same AI that denied my claim, but in a larger font.</span></label>
+        <div class="card-foot">
+          <button class="btn-ghost" onclick="showScreen('screen-letter')">Back to letter</button>
+          <button class="btn-primary" id="appeal-submit" onclick="submitAppeal()" disabled>Submit appeal</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCREEN 6: Hold queue -->
+  <div id="screen-hold" class="screen screen-dark">
+    <div class="hold-wrap">
+      <p class="eyebrow eyebrow-dark">Connecting you to a licensed human adjuster</p>
+      <p class="hold-label">Your position in the queue</p>
+      <div class="hold-pos" id="hold-pos">3</div>
+      <p class="hold-wait">Estimated wait: <b id="hold-wait">4 minutes</b></p>
+      <div class="hold-music">
+        <span class="eq"><i></i><i></i><i></i><i></i></span>
+        <span>Now playing: <b id="hold-track">Smooth Jazz Rendition of "Terms and Conditions"</b></span>
+      </div>
+      <p class="hold-msg" id="hold-msg">Your call is important to us. That is why we are recording it for training purposes.</p>
+      <button class="btn-ghost btn-ghost-dark" onclick="hangUp()">Hang up</button>
+    </div>
+  </div>
+
+  <!-- SCREEN 7: Closed -->
+  <div id="screen-closed" class="screen">
+    <nav class="nav nav-light">
+      <div class="nav-logo">Deniable<sup>™</sup></div>
+      <div class="nav-tag">Claim status</div>
+    </nav>
+    <div class="closed-wrap">
+      <div class="closed-check">✓</div>
+      <h2 class="closed-title">Your claim has been resolved.</h2>
+      <p class="closed-sub" id="closed-sub"></p>
+      <div class="closed-grid" id="closed-grid"></div>
+      <div class="survey">
+        <p class="survey-q">How would you rate your claims experience?</p>
+        <div class="stars" id="stars"></div>
+        <p class="survey-thanks" id="survey-thanks"></p>
+      </div>
+      <button class="btn-primary" onclick="resetApp()">File another claim</button>
+      <p class="fine">Deniable™ and PolicyPal AI are not real. No claim was filed, no coverage exists, and nobody is on hold. This is satire. Please do not call us. We will not answer.</p>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
